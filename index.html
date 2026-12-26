@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="robots" content="noindex,nofollow"><title>Deneme</title><link rel="icon" href="data:,">
+<style id="kilitS">html,body{margin:0;height:100%;background:#1d120d;color:#f3ead6;font:16px/1.4 "Trebuchet MS","Segoe UI",sans-serif}form{min-height:100%;box-sizing:border-box;padding:24px;display:grid;gap:12px;align-content:center;max-width:380px;margin:auto}label{font-weight:700;font-size:22px}input,button{font:inherit;min-height:50px;border:0;border-radius:12px;padding:0 14px;box-sizing:border-box;width:100%}input{font-size:18px}button{background:#a5143f;color:#fff;font-weight:700;cursor:pointer}button:disabled{opacity:.6}p{margin:0;min-height:1.4em}:focus-visible{outline:3px solid #fff;outline-offset:2px}</style></head>
+<body><form id="kilit"><label for="s">Şifre</label><input id="s" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go"><button>Aç</button><p id="d" role="status"></p></form>
+<script>
+(() => {
+  const TUZ = 'BMuI8Wiusl9tORBum1bmKg==', TUR = 600000, D = {"oyun":"v0.bin","hareket.js":"v1.bin","insan0.js":"v2.bin","insan1.js":"v3.bin","insan2.js":"v4.bin","insan3.js":"v5.bin","insan4.js":"v6.bin","insan5.js":"v7.bin"}, S = '04cb88f1', $ = i => document.getElementById(i), say = s => { if ($('d')) $('d').textContent = s; };
+  let anahtar; const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const uret = async s => crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: b64(TUZ), iterations: TUR }, await crypto.subtle.importKey('raw', new TextEncoder().encode(s), 'PBKDF2', false, ['deriveKey']), { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  async function indir(n) { const r = await fetch(D[n] + '?v=' + S); if (!r.ok) throw new Error('indirme'); return new Uint8Array(await r.arrayBuffer()); }
+  async function coz(b) { const a = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.subarray(0, 12) }, anahtar, b.subarray(12)); return new Response(new Blob([a]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); }
+  const kos = m => { const s = document.createElement('script'); s.textContent = m; document.head.append(s); s.remove(); };
+  window.PARCA = async n => kos(await coz(await indir(n)));
+  let ilk; async function ac(yazi, sessiz) {
+    const s = yazi.toLocaleLowerCase('en').replace(/[^a-z0-9]/g, ''); if (!s) return; const b = document.querySelector('#kilit button'); b.disabled = true; say('Açılıyor…');
+    try {
+      if (!window.crypto || !crypto.subtle || !window.DecompressionStream) throw new Error('tarayici');
+      const v = await (ilk ||= indir('oyun')); anahtar = await uret(s); let m; try { m = await coz(v); } catch { throw new Error('sifre'); }
+      try { localStorage.setItem('dnm', s); } catch { } const o = JSON.parse(m); document.title = o.baslik; $('kilitS').remove(); const st = document.createElement('style'); st.textContent = o.stil; document.head.append(st); document.body.innerHTML = o.govde; kos(o.kod);
+    } catch (e) { b.disabled = false; if (e.message === 'sifre') { try { localStorage.removeItem('dnm'); } catch { } say(sessiz ? '' : 'Şifre yanlış.'); } else { ilk = null; say(e.message === 'tarayici' ? 'Bu tarayıcı çok eski. Chrome ya da Safari’yi güncelleyip aç.' : 'Dosyalar indirilemedi. İnterneti kontrol edip yeniden dene.'); } }
+  }
+  $('kilit').onsubmit = e => { e.preventDefault(); ac($('s').value); };
+  let k = ''; try { k = localStorage.getItem('dnm') || ''; } catch { } if (k) ac(k, true);
+})();
+</script></body></html>
