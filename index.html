@@ -4,7 +4,7 @@
 <body><form id="kilit"><label for="s">Şifre</label><input id="s" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go"><button>Aç</button><p id="d" role="status"></p></form>
 <script>
 (() => {
-  const TUZ = 'BMuI8Wiusl9tORBum1bmKg==', TUR = 600000, D = {"oyun":"v0.bin","hareket.js":"v1.bin","insan0.js":"v2.bin","insan1.js":"v3.bin","insan2.js":"v4.bin","insan3.js":"v5.bin","insan4.js":"v6.bin","insan5.js":"v7.bin"}, S = '04cb88f1', $ = i => document.getElementById(i), say = s => { if ($('d')) $('d').textContent = s; };
+  const TUZ = 'txrY4wcmE//f+LQkodtKYQ==', TUR = 600000, D = {"oyun":"v0.bin","hareket.js":"v1.bin","insan0.js":"v2.bin","insan1.js":"v3.bin","insan2.js":"v4.bin","insan3.js":"v5.bin","insan4.js":"v6.bin","insan5.js":"v7.bin"}, S = 'b71ad8e3', $ = i => document.getElementById(i), say = s => { if ($('d')) $('d').textContent = s; };
   let anahtar; const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
   const uret = async s => crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: b64(TUZ), iterations: TUR }, await crypto.subtle.importKey('raw', new TextEncoder().encode(s), 'PBKDF2', false, ['deriveKey']), { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
   async function indir(n) { const r = await fetch(D[n] + '?v=' + S); if (!r.ok) throw new Error('indirme'); return new Uint8Array(await r.arrayBuffer()); }
